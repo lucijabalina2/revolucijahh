@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Revolūcija | Lūcija Bāliņa: repere, žurnāliste, Kvadrātmice</title>
+<meta name="description" content="Repere Revolūcija (Lūcija Bāliņa): mūzika, žurnālistika un veikals Kvadrātmice.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b10;--ink:#f5f1e8;--lime:#C6FF3D;--org:#FF5A1F;--card:#15151d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+h1,h2,h3,.logo{font-family:'Archivo Black',Impact,sans-serif;text-transform:uppercase;letter-spacing:-.01em;line-height:1}
+a{color:inherit}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;background:rgba(11,11,16,.75);backdrop-filter:blur(10px);border-bottom:1px solid #ffffff18}
+.logo{font-size:1.2rem;color:var(--lime);text-decoration:none}
+nav ul{display:flex;gap:26px;list-style:none;font-weight:600;font-size:.9rem}
+nav ul a{text-decoration:none;opacity:.85}nav ul a:hover{color:var(--lime);opacity:1}
+.hero{min-height:100vh;display:grid;align-items:center;padding:120px 5vw 60px;position:relative;
+ background:radial-gradient(circle at 80% 20%,#ff5a1f33,transparent 45%),radial-gradient(circle at 10% 90%,#c6ff3d22,transparent 40%)}
+.hero small{color:var(--lime);font-weight:800;letter-spacing:.25em;font-size:.8rem}
+.hero h1{font-size:clamp(3.2rem,13vw,10rem);margin:14px 0 18px;-webkit-text-stroke:2px var(--ink);color:transparent}
+.hero h1 span{color:var(--org);-webkit-text-stroke:0}
+.hero p{max-width:520px;font-size:1.15rem;opacity:.9}
+.btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.btn{display:inline-block;padding:14px 28px;border-radius:999px;font-weight:800;text-decoration:none;transition:.25s;border:2px solid var(--lime)}
+.btn.fill{background:var(--lime);color:#0b0b10}.btn:hover{transform:translateY(-3px) rotate(-1deg);box-shadow:6px 6px 0 var(--org)}
+.fish{position:absolute;width:min(34vw,300px);right:6vw;bottom:14vh;animation:swim 6s ease-in-out infinite;filter:drop-shadow(8px 8px 0 #000)}
+.fish.s{width:90px;right:auto;left:8vw;top:22vh;bottom:auto;animation-duration:9s;animation-delay:-3s;opacity:.7;transform:scaleX(-1)}
+@keyframes swim{0%,100%{transform:translate(0,0) rotate(-4deg)}50%{transform:translate(-30px,-24px) rotate(5deg)}}
+.fish.s{animation-name:swim2}@keyframes swim2{0%,100%{transform:scaleX(-1) translate(0,0)}50%{transform:scaleX(-1) translate(24px,-18px) rotate(6deg)}}
+.marquee{background:var(--lime);color:#0b0b10;overflow:hidden;white-space:nowrap;transform:rotate(-1.2deg);margin:0 -2vw;border-block:3px solid #000}
+.marquee div{display:inline-block;padding:12px 0;font-family:'Archivo Black';font-size:1.3rem;animation:mq 22s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:90px 5vw;max-width:1100px;margin:auto}
+h2{font-size:clamp(2rem,6vw,3.6rem);margin-bottom:34px}
+h2 em{font-style:normal;color:var(--org)}
+.about{display:grid;gap:40px;grid-template-columns:1fr 1fr;align-items:center}
+.about p+p{margin-top:14px}
+.tag{display:inline-block;border:1.5px solid var(--lime);color:var(--lime);padding:4px 14px;border-radius:999px;font-size:.8rem;font-weight:700;margin:14px 8px 0 0}
+.poster{aspect-ratio:4/5;border-radius:18px;background:linear-gradient(160deg,var(--org),#7b1fa2 70%,#0b0b10);display:grid;place-items:center;position:relative;overflow:hidden;border:3px solid var(--ink);box-shadow:10px 10px 0 var(--lime)}
+.poster .fish{position:static;width:70%;animation:swim 7s ease-in-out infinite}
+.poster b{position:absolute;bottom:16px;left:18px;font-family:'Archivo Black';font-size:1.5rem}
+.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:var(--card);border:1.5px solid #ffffff22;border-radius:18px;padding:28px;transition:.25s}
+.card:hover{transform:translateY(-6px) rotate(-.6deg);border-color:var(--lime)}
+.card h3{font-size:1.3rem;margin-bottom:10px;color:var(--lime)}
+.shop{background:linear-gradient(135deg,#1b1b25,#15151d);border:3px solid var(--org);border-radius:24px;padding:38px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center;box-shadow:10px 10px 0 var(--org)}
+.shop h3{font-size:2.4rem;margin-bottom:12px}
+.shop h3 span{color:var(--org)}
+.gallery{display:grid;gap:16px;grid-template-columns:1fr 1fr;margin-top:34px}.gallery img{width:100%;border-radius:16px;border:3px solid var(--ink);object-fit:cover;aspect-ratio:2/3;transition:.25s}.gallery img:hover{transform:rotate(-1deg) scale(1.02)}.gallery .wide{grid-column:1/-1;aspect-ratio:3/2}
+.soon{border:2px dashed var(--lime);border-radius:16px;padding:20px;text-align:center;font-weight:800;color:var(--lime)}
+form{display:grid;gap:14px;max-width:560px}
+input,textarea{background:var(--card);color:var(--ink);border:1.5px solid #ffffff33;border-radius:12px;padding:14px;font:inherit}
+input:focus,textarea:focus{outline:none;border-color:var(--lime)}
+.contact-line{margin-top:22px;opacity:.9}
+.contact-line a{color:var(--lime);font-weight:700}
+footer{text-align:center;padding:40px 5vw;border-top:1px solid #ffffff18;opacity:.7;font-size:.9rem}
+.reveal{opacity:0;transform:translateY(24px);transition:.8s}.reveal.in{opacity:1;transform:none}
+@media(max-width:760px){nav ul{display:none}.about,.shop{grid-template-columns:1fr}.fish{opacity:.35;bottom:6vh}.hero h1{-webkit-text-stroke:1.5px var(--ink)}}
+</style>
+</head>
+<body>
+<nav><a class="logo" href="#top">Revolūcija</a>
+<ul><li><a href="#par-mani">Par mani</a></li><li><a href="#ko-es-daru">Ko daru</a></li><li><a href="#muzika">Mūzika</a></li><li><a href="#veikals">Veikals</a></li><li><a href="#kontakti">Kontakti</a></li></ul></nav>
+
+<header class="hero" id="top">
+<div><small>REPERE · ŽURNĀLISTE · RĪGA</small>
+<h1>Revo<span>lūcija</span></h1>
+<p>Es esmu Lūcija Bāliņa jeb Revolūcija. Rakstu repu, studēju žurnālistiku un stāstu stāstu tā, lai to dzird.</p>
+<div class="btns"><a class="btn fill" href="#veikals">Uz veikalu</a><a class="btn" href="#kontakti">Sazināties</a></div></div>
+<svg viewBox="0 0 220 110" class="fish" aria-hidden="true">
+<path d="M10 55 C45 5 130 5 170 50 L212 18 C204 42 204 68 212 92 L170 60 C130 105 45 105 10 55Z" fill="url(#g)" stroke="#0b0b10" stroke-width="4" stroke-linejoin="round"/>
+<path d="M70 30 C85 45 85 65 70 80 M95 24 C110 42 110 68 95 86 M120 28 C132 44 132 66 120 82" fill="none" stroke="#0b0b10" stroke-width="3" opacity=".35"/>
+<circle cx="42" cy="48" r="8" fill="#fff" stroke="#0b0b10" stroke-width="3"/><circle cx="40" cy="48" r="3.5" fill="#0b0b10"/>
+<path d="M20 64 Q30 70 40 64" fill="none" stroke="#0b0b10" stroke-width="3" stroke-linecap="round"/>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C6FF3D"/><stop offset="1" stop-color="#FF5A1F"/></linearGradient></defs></svg>
+<svg viewBox="0 0 220 110" class="fish s" aria-hidden="true">
+<path d="M10 55 C45 5 130 5 170 50 L212 18 C204 42 204 68 212 92 L170 60 C130 105 45 105 10 55Z" fill="url(#g)" stroke="#0b0b10" stroke-width="4" stroke-linejoin="round"/>
+<path d="M70 30 C85 45 85 65 70 80 M95 24 C110 42 110 68 95 86 M120 28 C132 44 132 66 120 82" fill="none" stroke="#0b0b10" stroke-width="3" opacity=".35"/>
+<circle cx="42" cy="48" r="8" fill="#fff" stroke="#0b0b10" stroke-width="3"/><circle cx="40" cy="48" r="3.5" fill="#0b0b10"/>
+<path d="M20 64 Q30 70 40 64" fill="none" stroke="#0b0b10" stroke-width="3" stroke-linecap="round"/>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C6FF3D"/><stop offset="1" stop-color="#FF5A1F"/></linearGradient></defs></svg>
+</header>
+
+<div class="marquee"><div>REVOLŪCIJA ★ REPS ★ ŽURNĀLISTIKA ★ KVADRĀTMICE ★ RĪGA ★ REVOLŪCIJA ★ REPS ★ ŽURNĀLISTIKA ★ KVADRĀTMICE ★ RĪGA ★ REVOLŪCIJA ★ REPS ★ ŽURNĀLISTIKA ★ KVADRĀTMICE ★ RĪGA ★ REVOLŪCIJA ★ REPS ★ ŽURNĀLISTIKA ★ KVADRĀTMICE ★ RĪGA ★</div></div>
+
+<section id="par-mani" class="reveal">
+<h2>Kas es <em>esmu</em></h2>
+<div class="about"><div>
+<p>Mani sauc Lūcija Bāliņa, uz skatuves esmu Revolūcija. Repā es meklēju savu balsi un saku to, ko citi dažreiz neuzdrošinās.</p>
+<p>Dienā es studēju žurnālistiku Rīgas Stradiņa universitātē un šobrīd esmu praksē "Sadursme 360". Mani interesē mediji, patiesība un hiphopa kultūra.</p>
+<p>Man ir arī Kvadrātmice, mazs ģimenes un draugu uzņēmums, kurā tiek tamborētas roku darba cepures. To atradīsi veikalā.</p>
+<span class="tag">Reps</span><span class="tag">Žurnālistika</span><span class="tag">Hiphopa kultūra</span><span class="tag">Kvadrātmice</span></div>
+<div class="poster"><svg viewBox="0 0 220 110" class="fish" aria-hidden="true">
+<path d="M10 55 C45 5 130 5 170 50 L212 18 C204 42 204 68 212 92 L170 60 C130 105 45 105 10 55Z" fill="url(#g)" stroke="#0b0b10" stroke-width="4" stroke-linejoin="round"/>
+<path d="M70 30 C85 45 85 65 70 80 M95 24 C110 42 110 68 95 86 M120 28 C132 44 132 66 120 82" fill="none" stroke="#0b0b10" stroke-width="3" opacity=".35"/>
+<circle cx="42" cy="48" r="8" fill="#fff" stroke="#0b0b10" stroke-width="3"/><circle cx="40" cy="48" r="3.5" fill="#0b0b10"/>
+<path d="M20 64 Q30 70 40 64" fill="none" stroke="#0b0b10" stroke-width="3" stroke-linecap="round"/>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C6FF3D"/><stop offset="1" stop-color="#FF5A1F"/></linearGradient></defs></svg><b>Revolūcija</b></div></div>
+</section>
+
+<section id="ko-es-daru" class="reveal">
+<h2>Ko es <em>daru</em></h2>
+<div class="grid">
+<div class="card"><h3>Reps</h3><p>Rakstu tekstus un veidoju mūziku latviešu valodā. Mana balss ir manas pieredzes un domu vieta.</p></div>
+<div class="card"><h3>Žurnālistika</h3><p>Stāstu veidošana, intervijas un mediju analīze. Mācos un strādāju, lai atšķirtu patiesību no trokšņa.</p></div>
+<div class="card"><h3>Radošie projekti</h3><p>Saturs, teksti un idejas, kas savieno mūziku, medijus un kultūru.</p></div>
+</div>
+</section>
+
+<section id="muzika" class="reveal">
+<h2>Klausies <em>Revolūciju</em></h2>
+<iframe style="border-radius:16px" src="https://open.spotify.com/embed/artist/5b9kGytSdtpRXIvapr6BTa" width="100%" height="352" frameborder="0" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Revolūcija Spotify"></iframe>
+<div class="btns"><a class="btn fill" href="https://open.spotify.com/artist/5b9kGytSdtpRXIvapr6BTa" target="_blank" rel="noopener">Atvērt Spotify</a></div>
+</section>
+
+<section id="veikals" class="reveal">
+<h2><em>Veikals</em></h2>
+<div class="shop"><div>
+<h3>Kvadrāt<span>mice</span></h3>
+<p>Mēs esam mazs ģimenes un draugu uzņēmums no Kauguriem. Kvadrātmices ir piedzimušas, un mums par to ir milzīgs prieks un lepnums! Mices ar rociņām tamborē krāšņas cepures no granny square motīviem.</p>
+<p style="margin-top:12px"><b>Personalizē pats!</b> Ja vēlies realizēt savu vīziju un izvēlēties krāsas individuāli, droši raksti mums, un mēs visu sarunāsim un sazīmēsim.</p>
+<div class="btns"><a class="btn fill" href="https://www.instagram.com/kvadratmice/" target="_blank" rel="noopener">@kvadratmice Instagram</a><a class="btn" href="mailto:revolucija.hhlv@gmail.com?subject=Kvadr%C4%81tmice">Pasūtīt e-pastā</a></div></div>
+<div class="soon">Roku darbs<br><span style="font-weight:400;color:var(--ink)">Katra cepure ir unikāla.</span></div></div>
+<div class="gallery">
+<img src="kvadratmice-sarkana.jpg" alt="Kvadrātmices cepure sarkanzaļos toņos" loading="lazy">
+<img src="kvadratmice-personalize.jpg" alt="Personalizē pats: Kvadrātmices cepure un tamborēti kvadrāti" loading="lazy">
+<img src="kvadratmice-kopa.jpg" alt="Kvadrātmices cepures dažādās krāsās" loading="lazy" class="wide">
+</div>
+</section>
+
+<section id="kontakti" class="reveal">
+<h2>Parunāsim <em>klāt</em></h2>
+<!-- Aizstāj YOUR_FORM_ID ar savu Formspree formas ID (formspree.io) -->
+<form id="f" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+<input name="name" placeholder="Vārds" required>
+<input name="email" type="email" placeholder="E-pasts" required>
+<textarea name="message" rows="5" placeholder="Ko vēlies pateikt vai pasūtīt?" required></textarea>
+<button class="btn fill" type="submit">Nosūtīt</button><p id="s"></p></form>
+<p class="contact-line">Vai raksti tieši: <a href="mailto:revolucija.hhlv@gmail.com">revolucija.hhlv@gmail.com</a> · <a href="tel:+37127744045">27744045</a></p>
+</section>
+
+<footer>© Revolūcija (Lūcija Bāliņa) · Kvadrātmice</footer>
+
+<script>
+const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const f=document.getElementById('f'),s=document.getElementById('s');
+f.addEventListener('submit',async e=>{e.preventDefault();
+ try{const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});
+  if(!r.ok)throw 0;s.textContent='Paldies! Ziņa nosūtīta.';f.reset()}
+ catch{s.textContent='Neizdevās nosūtīt. Raksti uz revolucija.hhlv@gmail.com'}});
+</script>
+</body></html>
